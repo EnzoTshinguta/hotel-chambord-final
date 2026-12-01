@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../css/bootstrap.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="icon" href="../img/logo_Hotel_Chambord-ico.png" />
+    <title>HOTEL CHAMBORD | Gestion des utilisateurs et services</title>
+  </head>
+  <body>
+    <!-- Header avec le logo et le menu de navigation -->
+    <header class="">
+      <div class="bandeau-bg-activites"></div>
+    </header>
+    <nav class="navbar navbar-expand-lg bg-light sticky-top shadow">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="../index.html"
+          ><img src="../img/logo_Hotel_Chambord-all.png" alt="" class="logo"
+        /></a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div
+          class="collapse navbar-collapse width-800"
+          id="navbarSupportedContent"
+        >
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a
+                class="nav-link active"
+                aria-current="page"
+                href="../index.html"
+                >Accueil</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="chambres.html">Chambres</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="restaurant.html">Restaurant</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="spa.html">Spa</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="avis.html">Avis</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact</a>
+            </li>
+          </ul>
+          <form class="d-flex" role="search" method="get">
+            <input
+              class="form-control me-2"
+              type="search"
+              placeholder="Rechercher"
+              aria-label="Search"
+            />
+            <button class="search-item btn" type="submit" aria-label="Search">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </nav>
+    <main class="container my-5">
+
+  <h1 class="text-center mb-4">
+    Administration de l'Hôtel Chambord
+  </h1>
+
+  <p class="text-center mb-5">
+    Gérez les comptes clients, les administrateurs et les services.
+  </p>
+
+  <!-- AJOUT D'UN UTILISATEUR -->
+
+  <div class="card shadow mb-5">
+    <div class="card-body">
+
+      <h2 class="h4 mb-4">Ajouter un compte</h2>
+
+      <form id="form-utilisateur" method="post" action="#">
+
+        <div class="row">
+
+          <div class="col-md-6 mb-3">
+            <label for="nom" class="form-label">Nom</label>
+            <input type="text" class="form-control"
+              id="nom" name="nom" required>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label for="prenom" class="form-label">Prénom</label>
+            <input type="text" class="form-control"
+              id="prenom" name="prenom" required>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label for="email" class="form-label">Adresse e-mail</label>
+            <input type="email" class="form-control"
+              id="email" name="email" required>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label for="password" class="form-label">
+              Mot de passe
+            </label>
+            <input type="password" class="form-control"
+              id="password" name="password" required>
+          </div>
+
+          <div class="col-12 mb-3">
+            <label for="role" class="form-label">Rôle du compte</label>
+            <select class="form-select" id="role"
+              name="role" required>
+              <option value="">Choisir un rôle</option>
+              <option value="client">Client</option>
+              <option value="admin">Administrateur</option>
+            </select>
+          </div>
+
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+          Ajouter le compte
+        </button>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- LISTE DES UTILISATEURS -->
+
+  <h2 class="mb-3">Gestion des comptes</h2>
+
+  <div class="row mb-3">
+
+    <div class="col-md-8 mb-2">
+      <input type="search" class="form-control"
+        id="recherche-utilisateurs"
+        placeholder="Rechercher un utilisateur...">
+    </div>
+
+    <div class="col-md-4 mb-2">
+      <select class="form-select" id="filtre-role">
+        <option value="">Tous les rôles</option>
+        <option value="Client">Clients</option>
+        <option value="Administrateur">Administrateurs</option>
+      </select>
+    </div>
+
+  </div>
+
+  <div class="table-responsive mb-5">
+    <table class="table table-bordered table-striped"
+      id="table-utilisateurs">
+
+      <thead class="table-dark">
+        <tr>
+          <th>Nom</th>
+          <th>Prénom</th>
+          <th>E-mail</th>
+          <th>Rôle</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>Martin</td>
+          <td>Lucas</td>
+          <td>lucas@example.com</td>
+          <td>Client</td>
+          <td>
+            <button type="button"
+              class="btn btn-warning btn-sm">
+              Modifier
+            </button>
+            <button type="button"
+              class="btn btn-danger btn-sm"
+              
+              Supprimer
+            </button>
+          </td>
+        </tr>
+
+        <tr>
+          <td>Durand</td>
+          <td>Emma</td>
+          <td>emma@example.com</td>
+          <td>Administrateur</td>
+          <td>
+            <button type="button"
+              class="btn btn-warning btn-sm">
+              Modifier
+            </button>
+            <button type="button"
+              class="btn btn-danger btn-sm"
+              
+              Supprimer
+            </button>
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <!-- AJOUT D'UN SERVICE -->
+
+  <div class="card shadow mb-4">
+    <div class="card-body">
+
+      <h2 class="h4 mb-4">Ajouter un service</h2>
+
+      <form id="form-service" method="post" action="#">
+
+        <div class="mb-3">
+          <label for="nom-service" class="form-label">
+            Nom du service
+          </label>
+          <input type="text" class="form-control"
+            id="nom-service" name="nom_service" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="description-service" class="form-label">
+            Description
+          </label>
+          <textarea class="form-control"
+            id="description-service" name="description_service"
+            rows="3" required></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label for="prix-service" class="form-label">
+            Prix (€)
+          </label>
+          <input type="number" class="form-control"
+            id="prix-service" name="prix_service"
+            min="0" step="0.01" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+          Ajouter le service
+        </button>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- LISTE DES SERVICES -->
+
+  <h2 class="mb-3">Gestion des services</h2>
+
+  <input type="search" class="form-control mb-3"
+    id="recherche-services"
+    placeholder="Rechercher un service...">
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped"
+      id="table-services">
+
+      <thead class="table-dark">
+        <tr>
+          <th>Service</th>
+          <th>Description</th>
+          <th>Prix</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>Spa</td>
+          <td>Service de bien-être et détente</td>
+          <td>49 €</td>
+          <td>
+            <button type="button"
+              class="btn btn-warning btn-sm">
+              Modifier
+            </button>
+            <button type="button"
+              class="btn btn-danger btn-sm"
+              
+              Supprimer
+            </button>
+          </td>
+        </tr>
+
+        <tr>
+          <td>Restaurant</td>
+          <td>Service de restauration</td>
+          <td>35 €</td>
+          <td>
+            <button type="button"
+              class="btn btn-warning btn-sm">
+              Modifier
+            </button>
+            <button type="button"
+              class="btn btn-danger btn-sm"
+              
+              Supprimer
+            </button>
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+</main>
+<script>
+// ======================================
+// FONCTIONS GENERALES
+// ======================================
+
+function creerBoutonsActions(cellule) {
+  const modifier = document.createElement("button");
+  modifier.type = "button";
+  modifier.className = "btn btn-warning btn-sm me-1";
+  modifier.textContent = "Modifier";
+
+  const supprimer = document.createElement("button");
+  supprimer.type = "button";
+  supprimer.className = "btn btn-danger btn-sm";
+  supprimer.textContent = "Supprimer";
+
+  cellule.append(modifier, supprimer);
+}
+
+function ajouterLigne(tableau, valeurs) {
+  const ligne = document.createElement("tr");
+
+  valeurs.forEach((valeur) => {
+    const cellule = document.createElement("td");
+    cellule.textContent = valeur;
+    ligne.appendChild(cellule);
+  });
+
+  const actions = document.createElement("td");
+  creerBoutonsActions(actions);
+  ligne.appendChild(actions);
+
+  tableau.appendChild(ligne);
+}
+
+// ======================================
+// GESTION DES UTILISATEURS
+// ======================================
+
+const tableUtilisateurs =
+  document.querySelector("#table-utilisateurs tbody");
+
+const formUtilisateur =
+  document.getElementById("form-utilisateur");
+
+const rechercheUtilisateurs =
+  document.getElementById("recherche-utilisateurs");
+
+const filtreRole =
+  document.getElementById("filtre-role");
+
+// Ajouter un utilisateur
+formUtilisateur.addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const nom = document.getElementById("nom").value.trim();
+  const prenom = document.getElementById("prenom").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const role = document.getElementById("role").value;
+
+  const roleAffiche =
+    role === "admin" ? "Administrateur" : "Client";
+
+  ajouterLigne(tableUtilisateurs, [
+    nom,
+    prenom,
+    email,
+    roleAffiche
+  ]);
+
+  formUtilisateur.reset();
+});
+
+// Recherche et filtre des utilisateurs
+function filtrerUtilisateurs() {
+  const recherche = rechercheUtilisateurs.value.toLowerCase();
+  const role = filtreRole.value;
+
+  tableUtilisateurs.querySelectorAll("tr").forEach((ligne) => {
+    const texte = ligne.textContent.toLowerCase();
+    const roleLigne = ligne.cells[3].textContent.trim();
+
+    ligne.style.display =
+      texte.includes(recherche) &&
+      (role === "" || roleLigne === role)
+        ? ""
+        : "none";
+  });
+}
+
+rechercheUtilisateurs.addEventListener("input", filtrerUtilisateurs);
+filtreRole.addEventListener("change", filtrerUtilisateurs);
+
+// ======================================
+// GESTION DES SERVICES
+// ======================================
+
+const tableServices =
+  document.querySelector("#table-services tbody");
+
+const formService =
+  document.getElementById("form-service");
+
+const rechercheServices =
+  document.getElementById("recherche-services");
+
+// Ajouter un service
+formService.addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const nom = document.getElementById("nom-service").value.trim();
+
+  const description =
+    document.getElementById("description-service").value.trim();
+
+  const prix = document.getElementById("prix-service").value;
+
+  ajouterLigne(tableServices, [
+    nom,
+    description,
+    Number(prix).toFixed(2) + " €"
+  ]);
+
+  formService.reset();
+});
+
+// Recherche des services
+rechercheServices.addEventListener("input", function () {
+  const recherche = this.value.toLowerCase();
+
+  tableServices.querySelectorAll("tr").forEach((ligne) => {
+    ligne.style.display =
+      ligne.textContent.toLowerCase().includes(recherche)
+        ? ""
+        : "none";
+  });
+});
+
+// ======================================
+// MODIFICATION ET SUPPRESSION
+// ======================================
+
+function modifierUtilisateur(ligne) {
+  const nom = prompt("Modifier le nom :", ligne.cells[0].textContent);
+  if (nom === null) return;
+
+  const prenom = prompt("Modifier le prénom :", ligne.cells[1].textContent);
+  if (prenom === null) return;
+
+  const email = prompt("Modifier l'email :", ligne.cells[2].textContent);
+  if (email === null) return;
+
+  const role = prompt(
+    "Rôle : Client ou Administrateur",
+    ligne.cells[3].textContent
+  );
+
+  if (role === null) return;
+
+  const roleValide = role.trim().toLowerCase();
+
+  if (
+    roleValide !== "client" &&
+    roleValide !== "administrateur"
+  ) {
+    alert("Veuillez saisir Client ou Administrateur.");
+    return;
+  }
+
+  ligne.cells[0].textContent = nom.trim();
+  ligne.cells[1].textContent = prenom.trim();
+  ligne.cells[2].textContent = email.trim();
+  ligne.cells[3].textContent =
+    roleValide === "client" ? "Client" : "Administrateur";
+
+  filtrerUtilisateurs();
+}
+
+function modifierService(ligne) {
+  const nom = prompt("Nom du service :", ligne.cells[0].textContent);
+  if (nom === null) return;
+
+  const description = prompt(
+    "Description :",
+    ligne.cells[1].textContent
+  );
+  if (description === null) return;
+
+  const ancienPrix = ligne.cells[2].textContent.replace(" €", "");
+
+  const prix = prompt("Prix en euros :", ancienPrix);
+  if (prix === null) return;
+
+  const prixNombre = Number(prix.replace(",", "."));
+
+  if (!Number.isFinite(prixNombre) || prixNombre < 0) {
+    alert("Veuillez saisir un prix valide.");
+    return;
+  }
+
+  ligne.cells[0].textContent = nom.trim();
+  ligne.cells[1].textContent = description.trim();
+  ligne.cells[2].textContent = prixNombre.toFixed(2) + " €";
+
+  filtrerServices();
+}
+
+function filtrerServices() {
+  const recherche = rechercheServices.value.toLowerCase();
+
+  tableServices.querySelectorAll("tr").forEach((ligne) => {
+    ligne.style.display =
+      ligne.textContent.toLowerCase().includes(recherche)
+        ? ""
+        : "none";
+  });
+}
+
+// Événements des boutons utilisateurs
+tableUtilisateurs.addEventListener("click", function (event) {
+  const bouton = event.target.closest("button");
+  if (!bouton) return;
+
+  const ligne = bouton.closest("tr");
+
+  if (bouton.classList.contains("btn-warning")) {
+    modifierUtilisateur(ligne);
+  }
+
+  if (bouton.classList.contains("btn-danger")) {
+    if (confirm("Voulez-vous vraiment supprimer cet utilisateur ?")) {
+      ligne.remove();
+    }
+  }
+});
+
+// Événements des boutons services
+tableServices.addEventListener("click", function (event) {
+  const bouton = event.target.closest("button");
+  if (!bouton) return;
+
+  const ligne = bouton.closest("tr");
+
+  if (bouton.classList.contains("btn-warning")) {
+    modifierService(ligne);
+  }
+
+  if (bouton.classList.contains("btn-danger")) {
+    if (confirm("Voulez-vous vraiment supprimer ce service ?")) {
+      ligne.remove();
+    }
+  }
+});
+
+// ======================================
+// TRI DES TABLEAUX
+// ======================================
+
+function activerTri(tableau) {
+  const entetes = tableau.querySelectorAll("thead th");
+
+  entetes.forEach((entete, index) => {
+    if (index === entetes.length - 1) return;
+
+    entete.style.cursor = "pointer";
+    entete.title = "Cliquer pour trier";
+
+    entete.addEventListener("click", function () {
+      const tbody = tableau.querySelector("tbody");
+      const lignes = Array.from(tbody.querySelectorAll("tr"));
+
+      const direction =
+        entete.dataset.direction === "asc" ? "desc" : "asc";
+
+      entetes.forEach((th) => delete th.dataset.direction);
+      entete.dataset.direction = direction;
+
+      lignes.sort((a, b) => {
+        const valeurA = a.cells[index].textContent.trim();
+        const valeurB = b.cells[index].textContent.trim();
+
+        return direction === "asc"
+          ? valeurA.localeCompare(valeurB, "fr", {
+              numeric: true,
+              sensitivity: "base"
+            })
+          : valeurB.localeCompare(valeurA, "fr", {
+              numeric: true,
+              sensitivity: "base"
+            });
+      });
+
+      lignes.forEach((ligne) => tbody.appendChild(ligne));
+    });
+  });
+}
+
+activerTri(document.getElementById("table-utilisateurs"));
+activerTri(document.getElementById("table-services"));
+</script>
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a
+              href="https://www.instagram.com"
+              class="btn btn-outline-dark me-2"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a
+              href="https://www.twitter.com"
+              class="btn btn-outline-dark me-2"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="fab fa-twitter"></i>
+            </a>
+          </div>
+        </div>
+        <!-- formulaire de contact-->
+        <div class="col-md-7 my-5">
+          <div class="row justify-content-center">
+            <div class="col-lg-9">
+              <form
+                method="post"
+                action="contact.php"
+                style="max-width: 500px"
+                class="mx-auto"
+              >
+                <h2 class="mb-3">Contactez Nous</h2>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="your-name" class="form-label">Nom</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="your-name"
+                      name="your-name"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label for="your-surname" class="form-label">Prénom</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="your-surname"
+                      name="your-surname"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label for="your-email" class="form-label">Email</label>
+                    <input
+                      type="email"
+                      class="form-control"
+                      id="your-email"
+                      name="your-email"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label for="your-subject" class="form-label"
+                      >Votre Sujet</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="your-subject"
+                      name="your-subject"
+                    />
+                  </div>
+                  <div class="col-12">
+                    <label for="your-message" class="form-label"
+                      >Votre Message</label
+                    >
+                    <textarea
+                      class="form-control"
+                      id="your-message"
+                      name="your-message"
+                      rows="5"
+                      required
+                    ></textarea>
+                  </div>
+                  <div class="col-12">
+                    <div class="row justify-content-md-end">
+                      <div class="col-md-6">
+                        <button
+                          data-res="<?php echo $sum; ?>"
+                          type="submit"
+                          class="btn btn-dark w-100 fw-bold"
+                        >
+                          Envoyer
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="text-center">
+        &copy; 2023 Hôtel Chambord. Tous droits réservés.
+        <br />
+        <em class="avertissement-text"
+          >Attention ce site n'est pas à but commercial. Il est uniquement
+          destiné à des fins d'apprentissage.</em
+        >
+      </p>
+    </footer>
+
+    <!-- script javascript -->
+    <script src="../js/bootstrap.js"></script>
+    <script src="../js/main.js"></script>
+  </body>
+</html>

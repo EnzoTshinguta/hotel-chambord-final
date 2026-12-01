@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../css/bootstrap.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="icon" href="../img/logo_Hotel_Chambord-ico.png" />
+    <title>HOTEL CHAMBORD | Gestion des emplois</title>
+  </head>
+  <body>
+    <!-- Header avec le logo et le menu de navigation -->
+    <header class="">
+      <div class="bandeau-bg-activites"></div>
+    </header>
+    <nav class="navbar navbar-expand-lg bg-light sticky-top shadow">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="../index.html"
+          ><img src="../img/logo_Hotel_Chambord-all.png" alt="" class="logo"
+        /></a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div
+          class="collapse navbar-collapse width-800"
+          id="navbarSupportedContent"
+        >
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a
+                class="nav-link active"
+                aria-current="page"
+                href="../index.html"
+                >Accueil</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="chambres.html">Chambres</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="restaurant.html">Restaurant</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="spa.html">Spa</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="avis.html">Avis</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact</a>
+            </li>
+          </ul>
+          <form class="d-flex" role="search" method="get">
+            <input
+              class="form-control me-2"
+              type="search"
+              placeholder="Rechercher"
+              aria-label="Search"
+            />
+            <button class="search-item btn" type="submit" aria-label="Search">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </nav>
+    <main class="container my-5">
+
+  <h1 class="text-center mb-4">Gestion des offres d'emploi</h1>
+
+  <p class="text-center mb-5">
+    Ajoutez et gérez les offres d'emploi de l'Hôtel Chambord.
+  </p>
+
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+
+      <div class="card shadow mb-5">
+        <div class="card-body">
+
+          <h2 class="h4 mb-4">Ajouter une nouvelle offre</h2>
+
+          <form id="form-emploi" method="post" action="#">
+
+            <div class="mb-3">
+              <label for="titre" class="form-label">
+                Titre du poste
+              </label>
+              <input type="text" class="form-control"
+                id="titre" name="titre" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="description" class="form-label">
+                Description du poste
+              </label>
+              <textarea class="form-control"
+                id="description" name="description"
+                rows="4" required></textarea>
+            </div>
+
+            <div class="mb-3">
+              <label for="competences" class="form-label">
+                Compétences requises
+              </label>
+              <textarea class="form-control"
+                id="competences" name="competences"
+                rows="3" required></textarea>
+            </div>
+
+            <div class="mb-3">
+              <label for="contrat" class="form-label">
+                Type de contrat
+              </label>
+              <select class="form-select"
+                id="contrat" name="contrat" required>
+                <option value="">Choisir un contrat</option>
+                <option value="CDI">CDI</option>
+                <option value="CDD">CDD</option>
+                <option value="Stage">Stage</option>
+                <option value="Alternance">Alternance</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="lieu" class="form-label">Lieu de travail</label>
+              <input type="text" class="form-control"
+                id="lieu" name="lieu" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="date" class="form-label">
+                Date de publication
+              </label>
+              <input type="date" class="form-control"
+                id="date" name="date" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+              Ajouter l'offre
+            </button>
+
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <h2 class="mb-4">Liste des offres existantes</h2>
+<div class="mb-3">
+  <input
+    type="search"
+    id="recherche-emplois"
+    class="form-control"
+    placeholder="Rechercher une offre d'emploi..."
+  >
+</div>
+  <div class="table-responsive">
+   <table id="table-emplois" class="table table-bordered table-striped">
+      <thead class="table-dark">
+        <tr>
+          <th>Titre</th>
+          <th>Contrat</th>
+          <th>Lieu</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Réceptionniste</td>
+          <td>CDI</td>
+          <td>Hôtel Chambord</td>
+          <td><span class="badge bg-success">Publiée</span></td>
+          <td>
+            <button type="button" class="btn btn-warning btn-sm">
+              Modifier
+            </button>
+            <button type="button" class="btn btn-danger btn-sm">
+              Supprimer
+            </button>
+          </td>
+        </tr>
+
+        <tr>
+          <td>Serveur / Serveuse</td>
+          <td>CDD</td>
+          <td>Restaurant</td>
+          <td><span class="badge bg-success">Publiée</span></td>
+          <td>
+            <button type="button" class="btn btn-warning btn-sm">
+              Modifier
+            </button>
+            <button type="button" class="btn btn-danger btn-sm">
+              Supprimer
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+<script>
+  const formulaire = document.getElementById("form-emploi");
+  const tableau = document.querySelector("#table-emplois tbody");
+  const recherche = document.getElementById("recherche-emplois");
+
+  // Ajouter une offre
+  formulaire.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const titre = document.getElementById("titre").value.trim();
+    const description = document.getElementById("description").value.trim();
+    const competences = document.getElementById("competences").value.trim();
+    const contrat = document.getElementById("contrat").value;
+    const lieu = document.getElementById("lieu").value.trim();
+    const date = document.getElementById("date").value;
+
+    const ligne = document.createElement("tr");
+
+    const valeurs = [
+      titre,
+      contrat,
+      lieu,
+      date,
+      "Publiée"
+    ];
+
+    valeurs.forEach(function(valeur) {
+      const cellule = document.createElement("td");
+      cellule.textContent = valeur;
+      ligne.appendChild(cellule);
+    });
+
+    const actions = document.createElement("td");
+
+    const modifier = document.createElement("button");
+    modifier.type = "button";
+    modifier.className = "btn btn-warning btn-sm me-1";
+    modifier.textContent = "Modifier";
+
+    const supprimer = document.createElement("button");
+    supprimer.type = "button";
+    supprimer.className = "btn btn-danger btn-sm";
+    supprimer.textContent = "Supprimer";
+
+    actions.append(modifier, supprimer);
+    ligne.appendChild(actions);
+
+    // Conserver les informations complémentaires pour modification
+    ligne.dataset.description = description;
+    ligne.dataset.competences = competences;
+
+    tableau.appendChild(ligne);
+    formulaire.reset();
+    filtrerEmplois();
+  });
+
+  // Rechercher une offre
+  function filtrerEmplois() {
+    const texte = recherche.value.toLowerCase();
+
+    tableau.querySelectorAll("tr").forEach(function(ligne) {
+      ligne.style.display =
+        ligne.textContent.toLowerCase().includes(texte) ? "" : "none";
+    });
+  }
+
+  recherche.addEventListener("input", filtrerEmplois);
+
+  // Modifier ou supprimer une offre
+  tableau.addEventListener("click", function(event) {
+    const bouton = event.target.closest("button");
+    if (!bouton) return;
+
+    const ligne = bouton.closest("tr");
+
+    if (bouton.classList.contains("btn-danger")) {
+      if (confirm("Voulez-vous vraiment supprimer cette offre ?")) {
+        ligne.remove();
+      }
+    }
+
+    if (bouton.classList.contains("btn-warning")) {
+      const titre = prompt("Titre du poste :", ligne.cells[0].textContent);
+      if (titre === null) return;
+
+      const contrat = prompt("Type de contrat :", ligne.cells[1].textContent);
+      if (contrat === null) return;
+
+      const lieu = prompt("Lieu de travail :", ligne.cells[2].textContent);
+      if (lieu === null) return;
+
+      const date = prompt("Date de publication :", ligne.cells[3].textContent);
+      if (date === null) return;
+
+      ligne.cells[0].textContent = titre.trim();
+      ligne.cells[1].textContent = contrat.trim();
+      ligne.cells[2].textContent = lieu.trim();
+      ligne.cells[3].textContent = date.trim();
+
+      filtrerEmplois();
+    }
+  });
+
+  // Trier les colonnes du tableau
+  document.querySelectorAll("#table-emplois thead th")
+    .forEach(function(entete, index, entetes) {
+
+      if (index === entetes.length - 1) return;
+
+      entete.style.cursor = "pointer";
+      entete.title = "Cliquer pour trier";
+
+      entete.addEventListener("click", function() {
+        const lignes = Array.from(tableau.querySelectorAll("tr"));
+        const ordre = entete.dataset.ordre === "asc" ? "desc" : "asc";
+
+        entetes.forEach(function(th) {
+          delete th.dataset.ordre;
+        });
+
+        entete.dataset.ordre = ordre;
+
+        lignes.sort(function(a, b) {
+          const valeurA = a.cells[index].textContent;
+          const valeurB = b.cells[index].textContent;
+
+          return ordre === "asc"
+            ? valeurA.localeCompare(valeurB, "fr", {numeric: true})
+            : valeurB.localeCompare(valeurA, "fr", {numeric: true});
+        });
+
+        lignes.forEach(function(ligne) {
+          tableau.appendChild(ligne);
+        });
+      });
+    });
+</script>
+
+    <!-- section : footer -->
+    <footer class="mt-5 shadow pt-5">
+      <div class="container d-flex justify-content-center reverse-order">
+        <!-- liens vers les pages Contact et Accès : Recrutement, Mentions légales, Politique de protection, Politique cookies -->
+        <div class="col-md-4 my-5 ps-4">
+          <!-- liens vers les pages Contact et Accès : Recrutement, Mentions légales, Politique de protection, Politique cookies -->
+          <div class="">
+            <h2 class="">Liens utiles</h2>
+            <ul class="list-unstyled">
+              <li>
+                <a
+                  href="pages/contact.html"
+                  class="text-decoration-none text-dark"
+                  >Contact</a
+                >
+              </li>
+              <li>
+                <a
+                  href="pages/recrutement.html"
+                  class="text-decoration-none text-dark"
+                  >Recrutement</a
+                >
+              </li>
+              <li>
+                <a
+                  href="pages/mentions-legales.html"
+                  class="text-decoration-none text-dark"
+                  >Mentions légales</a
+                >
+              </li>
+              <li>
+                <a
+                  href="pages/politique-protection-donnees.html"
+                  class="text-decoration-none text-dark"
+                  >Politique de protection des données</a
+                >
+              </li>
+              <li>
+                <a
+                  href="pages/politique-cookies.html"
+                  class="text-decoration-none text-dark"
+                  >Politique cookies</a
+                >
+              </li>
+            </ul>
+          </div>
+          <!-- liens vers les réseaux sociaux -->
+          <h2 class="">Suivez-nous</h2>
+          <div class="mt-3 d-flex">
+            <a
+              href="https://www.facebook.com"
+              class="btn btn-outline-dark me-2"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a
+              href="https://www.instagram.com"
+              class="btn btn-outline-dark me-2"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a
+              href="https://www.twitter.com"
+              class="btn btn-outline-dark me-2"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="fab fa-twitter"></i>
+            </a>
+          </div>
+        </div>
+        <!-- formulaire de contact-->
+        <div class="col-md-7 my-5">
+          <div class="row justify-content-center">
+            <div class="col-lg-9">
+              <form
+                method="post"
+                action="contact.php"
+                style="max-width: 500px"
+                class="mx-auto"
+              >
+                <h2 class="mb-3">Contactez Nous</h2>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="your-name" class="form-label">Nom</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="your-name"
+                      name="your-name"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label for="your-surname" class="form-label">Prénom</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="your-surname"
+                      name="your-surname"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label for="your-email" class="form-label">Email</label>
+                    <input
+                      type="email"
+                      class="form-control"
+                      id="your-email"
+                      name="your-email"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label for="your-subject" class="form-label"
+                      >Votre Sujet</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="your-subject"
+                      name="your-subject"
+                    />
+                  </div>
+                  <div class="col-12">
+                    <label for="your-message" class="form-label"
+                      >Votre Message</label
+                    >
+                    <textarea
+                      class="form-control"
+                      id="your-message"
+                      name="your-message"
+                      rows="5"
+                      required
+                    ></textarea>
+                  </div>
+                  <div class="col-12">
+                    <div class="row justify-content-md-end">
+                      <div class="col-md-6">
+                        <button
+                          data-res="<?php echo $sum; ?>"
+                          type="submit"
+                          class="btn btn-dark w-100 fw-bold"
+                        >
+                          Envoyer
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="text-center">
+        &copy; 2023 Hôtel Chambord. Tous droits réservés.
+        <br />
+        <em class="avertissement-text"
+          >Attention ce site n'est pas à but commercial. Il est uniquement
+          destiné à des fins d'apprentissage.</em
+        >
+      </p>
+    </footer>
+
+    <!-- script javascript -->
+    <script src="../js/bootstrap.js"></script>
+    <script src="../js/main.js"></script>
+  </body>
+</html>
